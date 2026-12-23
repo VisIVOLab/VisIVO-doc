@@ -599,13 +599,19 @@ Rules that decide availability:
   settings close, and *Estimate Noise* leaves its region outlined while the result window is
   open. A run that fails or is cancelled, and the tools whose settings hold the result
   (*Spectral Line Fit*), keep the settings open. *Extract PV Diagram* goes off when the path is
-  finished and its diagram is up; the path stays on the image, and *Edit path* in the diagram
-  (or *Extract PV Diagram* again) edits it. Region shapes, the pixel probe and the Kinematic
+  finished and its diagram is up; the path stays on the image while its PV is selected, and
+  *Edit path* in the diagram edits it. *Extract PV Diagram* again (or *New path*) starts another
+  cut: a new PV in Session Data, with the previous one kept. Region shapes, the pixel probe and the Kinematic
   Lasso stay armed until you switch them off. *Show Contours* goes off when its
   last contour set (shown or hidden) is deleted, or its map removed, unless the box is on
   another source you are setting up. Only a run started from the settings on screen closes
   them: a copilot or recipe run, or a run that ends after you closed and reopened the tool,
   leaves them alone.
+  Only one of these tools is open at a time (in the image viewer too): opening another switches the first off, so
+  *Parameters* shows one tool's settings and, after a run, the result's own provenance. A tool
+  that is running is not stopped when its settings close; its result still arrives. The region
+  and pointer tools, and the tools that are a setting (*Contours*, *Spectral Line Fit*, *HI Mass*),
+  stay as they are.
 - While a tool runs, a progress bar with the time elapsed and a *Cancel* button takes the
   place of its *Compute* button, in the same block (a dialog tool shows it in the dialog; an
   action with no block, such as an archive query or opening a compressed file, shows it in the
@@ -654,7 +660,8 @@ Rules that decide availability:
   cube window's spectral axis (for example *CH 16* over *32.15 km/s LSRK*),
   keeps the pixel aspect of the image, and shows its axes only on the left and
   bottom edges; the window opens wide enough for the columns asked for.
-  Double-click a panel to open it alone; *Save mosaic as PNG…* saves the grid.
+  Double-click a panel to open it alone; *Save mosaic as PNG…* saves the grid. The mouse wheel
+  and the trackpad scroll the mosaic wherever the pointer is, also over a panel.
 - *Angular Power Spectrum of Moment Map*, *Skeleton / Voids of Moment Map*:
   need a moment map; see [Cosmology tools](cosmology.md).
 
@@ -874,7 +881,7 @@ whatever the layout.
   *Spectra ▾* menu (tick the spectra it shows; they stay in Session Data when
   unticked; below them *Open a spectrum* lists *Spectrum at the probe* and
   *Spectrum of the selected region* when they are not in the row, greyed with the
-  reason, for example *(draw a region first)*, when they cannot be opened), *⤢* to maximise it and *✕* to close it. Closing the row gives the
+  reason, for example *(draw a region first)*, when they cannot be opened), *⤴* to pop it out into a window of its own (a second screen: a placeholder with *Bring back* keeps its place under the panes; *⤵*, *Bring back* or closing the window docks it back), *⤢* to maximise it and *✕* to close it. Closing the row gives the
   panes their height back exactly as they were; the spectra stay in Session
   Data and *Show in ▸ Spectrum row* brings them back. It closes by itself when
   its last spectrum leaves it.
