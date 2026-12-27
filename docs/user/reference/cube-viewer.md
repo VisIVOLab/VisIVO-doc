@@ -627,8 +627,10 @@ Rules that decide availability:
   armed, and arming it turns off the slice tool that was on.
 - While a tool is armed, the pane it listens to has an amber border (drawn within the pane's
   frame: the picture does not move or shrink when you arm or disarm) and a short
-  prompt at its top saying what to do (for example "drag a line on the image" or "click
-  points, double-click to finish", then "Esc cancels"; the same wording as the 2-D window),
+  prompt just above the picture saying what to do (for example "drag a line on the image"
+  or "click points, double-click to finish", then "Esc cancels"; the same wording as the
+  2-D window; in a small pane it stays on one line, in smaller letters or a shorter
+  wording, and covers the top of the picture only when there is no margin above it),
   and keeps taking clicks even if you select another pane. *Esc* disarms it (the refine first, then the
   armed tool); with nothing armed it closes a lasso that another tool paused (its selection
   and controls), and then restores a maximised pane.
@@ -728,7 +730,9 @@ Rules that decide availability:
   (letting go is the same as typing it in the Clip fields); the markers follow the range when
   the Clip fields, a percentile button or the colour-map editor change it; the tab is read again when the channel changes, and says in the status bar when a slice has
   no histogram. Useful to tell apart the planes of a multi-plane product cube (RM, angle,
-  error, fraction).
+  error, fraction). While the slice shows a map (a moment map under a slice tool), the
+  histogram is of the map: its values, its unit on the axis as on the colour bar, its name above
+  the plot, and the markers set the map's colour range.
 
 ### Polarimetry
 
@@ -858,7 +862,10 @@ did not load from the same file is left as it is.
   a dock opening, another layout). A pane you have not zoomed or panned frames the
   whole image again when resized; `r` or *Shift+R* and another slice axis or map
   always do. `r` goes to the view under the pointer, without a click, unless you
-  are typing in a field. The colour bar keeps its width from one
+  are typing in a field. No other single key changes a view: `3` (stereo), `w`,
+  `s`, `p` and the other keys of the underlying graphics library do nothing. The
+  last label of the bottom axis ends at its tick, clear of the colour bar.
+  The colour bar keeps its width from one
   channel to the next, so Play does not change the slice's scale.
 - *Overlay Slice on an Open Image*: sends the current 2-D slice as contours to
   the first open image viewer.
