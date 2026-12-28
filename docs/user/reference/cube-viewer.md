@@ -301,8 +301,12 @@ prints its one spectral value once.
   greyed out (*Acts in Composite only*); your choice is kept and applies again
   when you go back to Composite.
 - *Isosurface*: a closed surface at the threshold, computed on the backend.
-  A large cube is sampled to at most 256³ voxels; a surface still too large is
-  refused with a request for a higher threshold.
+  A large cube is sampled to at most 256³ voxels, and further while the surface
+  has too many triangles; a surface still too large is refused with a request
+  for a higher threshold. While the surface on screen comes from a sampled copy,
+  the status bar says so in place of the data's resolution (*Local · surface
+  sampled every 2 voxels*, or the three steps as *2×2×1* along x, y and z);
+  point at it for the reason.
 - *Isosurface, several levels*: *Tools ▸ Views ▸ Isosurface Levels* switches on
   the levels editor, a block of *Inspector ▸ Parameters* (the tool is available
   while the 3-D view is on screen and drawn locally; switching it off keeps the
@@ -639,7 +643,8 @@ Rules that decide availability:
   prompt just above the picture saying what to do (for example "drag a line on the image"
   or "click points, double-click to finish", then "Esc cancels"; the same wording as the
   2-D window; in a small pane it stays on one line, in smaller letters or a shorter
-  wording, and covers the top of the picture only when there is no margin above it),
+  wording, and covers the top of the picture only when there is no margin above it; it is
+  shortened at the end of a word, never cut, and left out where not one word fits),
   and keeps taking clicks even if you select another pane. *Esc* disarms it (the refine first, then the
   armed tool); with nothing armed it closes a lasso that another tool paused (its selection
   and controls), and then restores a maximised pane.
@@ -774,7 +779,9 @@ the same sky grid and on the 3-D cutting plane. See
   give (it does not fit them), set in *Inspector ▸ Parameters*; *Fit from the
   lasso selection* fills them from a lasso selection. The tool switches itself
   off once the model is built, and the overlay is then a row of *Session Data*:
-  right-click it ▸ *Remove* (or select it and press *Delete*) to take it away. The position angle points to the receding half, from the
+  right-click it ▸ *Remove* (or select it and press *Delete*) to take it away. In
+  *Wireframe* (the default) the 3-D model is a cage of lines where planes along x, y
+  and the channels cut it, so the data shows through; *Surface* draws it filled. The position angle points to the receding half, from the
   top of the image toward the left (north through east for a north-up cube);
   some catalogues quote the approaching side. See
   [Kinematic model](../../technical/design/kinematic-model.md).
